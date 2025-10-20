@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyWebApp - Build Something Amazing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .hero-bg {
+            background: radial-gradient(circle at 30% 20%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(255, 119, 198, 0.3) 0%, transparent 50%);
+        }
+        .card-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .card-shine::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+            opacity: 0;
+        }
+        .card-shine:hover::before {
+            animation: shine 0.6s ease-in-out;
+            opacity: 1;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+        .gradient-border {
+            background: linear-gradient(45deg, #667eea, #764ba2, #667eea);
+            background-size: 400% 400%;
+            animation: gradientShift 3s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .feature-icon {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body class="hero-bg">
+    <!-- Navigation -->
+    <nav class="glass-effect fixed w-full top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-gradient-to-r from-blue-400 to-purple-500 rounded-xl flex items-center justify-center neon-glow">
+                    <i class="fas fa-rocket text-white text-xl"></i>
+                </div>
+                <span class="text-white font-bold text-2xl text-shadow">PyWebApp</span>
+            </div>
+            <div class="flex items-center space-x-8">
+                <a href="/" class="nav-link text-white hover:text-blue-200 transition-colors font-medium">Home</a>
+                <a href="/templates/login.html" class="nav-link text-white hover:text-blue-200 transition-colors font-medium">Login</a>
+                <a href="/templates/signup.html" class="bg-white text-purple-600 hover:bg-gray-100 px-6 py-3 rounded-xl transition-colors font-bold hover-lift">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-40 pb-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <div class="floating mb-10">
+                    <div class="w-32 h-32 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full flex items-center justify-center mx-auto neon-glow">
+                        <i class="fas fa-rocket text-white text-5xl"></i>
+                    </div>
+                </div>
+                
+                <h1 class="text-7xl md:text-9xl font-black text-white mb-8 leading-tight text-shadow">
+                    Build Something<br>
+                    <span class="gradient-text">Amazing</span>
+                </h1>
+                
+                <p class="text-2xl md:text-3xl text-gray-200 mb-12 max-w-5xl mx-auto leading-relaxed">
+                    Welcome to our modern Python web application with stunning design, secure authentication, 
+                    and seamless user experience. Join thousands of developers building the future with cutting-edge technology.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-8 justify-center items-center">
+                    <a href="/signup" class="bg-white text-purple-600 hover:bg-gray-100 px-12 py-6 rounded-2xl text-xl font-bold transition-all hover-lift text-decoration-none shadow-2xl">
+                        <i class="fas fa-rocket mr-3"></i>
+                        Get Started Free
+                    </a>
+                    <a href="/login" class="glass-effect text-white hover:bg-white hover:text-purple-600 px-12 py-6 rounded-2xl text-xl font-bold transition-all hover-lift text-decoration-none">
+                        <i class="fas fa-sign-in-alt mr-3"></i>
+                        Login to Account
+                    </a>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid md:grid-cols-3 gap-10 mb-20">
+                <div class="glass-effect rounded-3xl p-10 hover-lift card-shine text-center">
+                    <div class="feature-icon w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shield-alt text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-6">Secure Authentication</h3>
+                    <p class="text-gray-200 leading-relaxed text-lg">
+                        Industry-standard password hashing and secure session management to keep your data safe and protected at all times.
+                    </p>
+                </div>
+                
+                <div class="glass-effect rounded-3xl p-10 hover-lift card-shine text-center">
+                    <div class="feature-icon w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-database text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-6">Database Integration</h3>
+                    <p class="text-gray-200 leading-relaxed text-lg">
+                        Robust SQLite database with SQLAlchemy ORM for efficient data management and seamless scalability.
+                    </p>
+                </div>
+                
+                <div class="glass-effect rounded-3xl p-10 hover-lift card-shine text-center">
+                    <div class="feature-icon w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-paint-brush text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-6">Modern Design</h3>
+                    <p class="text-gray-200 leading-relaxed text-lg">
+                        Beautiful, responsive UI built with Tailwind CSS and modern web design principles for amazing user experience.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="glass-effect rounded-3xl p-12 mb-20 gradient-border">
+                <div class="grid md:grid-cols-4 gap-8 text-center">
+                    <div class="hover-lift">
+                        <div class="text-6xl font-black text-white mb-3 pulse-animation">10K+</div>
+                        <div class="text-gray-200 font-medium text-lg">Active Users</div>
+                    </div>
+                    <div class="hover-lift">
+                        <div class="text-6xl font-black text-white mb-3 pulse-animation">99.9%</div>
+                        <div class="text-gray-200 font-medium text-lg">Uptime</div>
+                    </div>
+                    <div class="hover-lift">
+                        <div class="text-6xl font-black text-white mb-3 pulse-animation">24/7</div>
+                        <div class="text-gray-200 font-medium text-lg">Support</div>
+                    </div>
+                    <div class="hover-lift">
+                        <div class="text-6xl font-black text-white mb-3 pulse-animation">100%</div>
+                        <div class="text-gray-200 font-medium text-lg">Secure</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Stack -->
+            <div class="text-center">
+                <h2 class="text-5xl font-bold text-white mb-16 text-shadow">Built with Modern Technologies</h2>
+                <div class="flex flex-wrap justify-center gap-10 items-center">
+                    <div class="glass-effect rounded-2xl p-10 hover-lift card-shine">
+                        <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full flex items-center justify-center mx-auto mb-6 neon-glow">
+                            <i class="fab fa-python text-white text-4xl"></i>
+                        </div>
+                        <div class="text-white font-bold text-xl">Python Flask</div>
+                    </div>
+                    
+                    <div class="glass-effect rounded-2xl p-10 hover-lift card-shine">
+                        <div class="w-24 h-24 bg-gradient-to-r from-green-500 to-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6 neon-glow">
+                            <i class="fas fa-database text-white text-4xl"></i>
+                        </div>
+                        <div class="text-white font-bold text-xl">SQLite</div>
+                    </div>
+                    
+                    <div class="glass-effect rounded-2xl p-10 hover-lift card-shine">
+                        <div class="w-24 h-24 bg-gradient-to-r from-pink-500 to-rose-400 rounded-full flex items-center justify-center mx-auto mb-6 neon-glow">
+                            <i class="fab fa-css3-alt text-white text-4xl"></i>
+                        </div>
+                        <div class="text-white font-bold text-xl">Tailwind CSS</div>
+                    </div>
+                    
+                    <div class="glass-effect rounded-2xl p-10 hover-lift card-shine">
+                        <div class="w-24 h-24 bg-gradient-to-r from-yellow-500 to-orange-400 rounded-full flex items-center justify-center mx-auto mb-6 neon-glow">
+                            <i class="fab fa-js text-white text-4xl"></i>
+                        </div>
+                        <div class="text-white font-bold text-xl">JavaScript</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="glass-effect rounded-3xl p-16 hover-lift">
+                <h2 class="text-5xl font-bold text-white mb-8 text-shadow">Ready to Get Started?</h2>
+                <p class="text-2xl text-gray-200 mb-12">
+                    Join thousands of developers who are already building amazing applications with our platform.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="/signup" class="bg-white text-purple-600 hover:bg-gray-100 px-10 py-5 rounded-2xl text-xl font-bold transition-all hover-lift text-decoration-none shadow-2xl">
+                        <i class="fas fa-user-plus mr-3"></i>
+                        Create Account
+                    </a>
+                    <a href="/login" class="glass-effect text-white hover:bg-white hover:text-purple-600 px-10 py-5 rounded-2xl text-xl font-bold transition-all hover-lift text-decoration-none">
+                        <i class="fas fa-sign-in-alt mr-3"></i>
+                        Sign In
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-effect mt-16 py-12">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex items-center justify-center space-x-3 mb-6">
+                <i class="fas fa-heart text-red-400 text-xl"></i>
+                <p class="text-white text-lg">&copy; 2025 PyWebApp. Built with ❤️ using Python Flask.</p>
+                <i class="fas fa-heart text-red-400 text-xl"></i>
+            </div>
+            <div class="flex justify-center space-x-8">
+                <a href="/templates/login.html" class="text-gray-300 hover:text-white transition-colors font-medium">Login</a>
+                <a href="/templates/signup.html" class="text-gray-300 hover:text-white transition-colors font-medium">Sign Up</a>
+                <a href="#" class="text-gray-300 hover:text-white transition-colors font-medium">Privacy</a>
+                <a href="#" class="text-gray-300 hover:text-white transition-colors font-medium">Terms</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
